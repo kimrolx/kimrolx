@@ -114,7 +114,7 @@ This is a **deliberate departure** from the prior "Drafting Table (Night)" — t
 
 **Achromatic Neutrals.** Every surface and ink is chroma 0. Warmth or coolness is never added "for mood"; the page is neutral so the red reads.
 
-**One Voice.** Exactly one typeface. Weight and scale carry every level; there is no second family. IBM Plex Mono appears only inside the projects deck and the `/projects` archive (header strips, labels, tabs, filters, CTAs).
+**One Voice.** Exactly one typeface. Weight and scale carry every level; there is no second family. IBM Plex Mono appears only inside the projects deck and the `/projects` archive (header strips, labels, tabs, filters, CTAs), and for code and data inside playgrounds.
 
 **The No-Shout Rule.** Only the hero name reaches 5.5rem; everything else ≤ 4.5rem; letter-spacing never tighter than `-0.04em`. The sheet reads compact and data-dense — never large-format.
 
@@ -134,7 +134,7 @@ This is a **deliberate departure** from the prior "Drafting Table (Night)" — t
 
 ### Don't:
 - **Don't** reintroduce the blueprint: schematic grid, flow-field, CAD title blocks, monospace readouts outside the projects deck and archive, signal orange, or draw-on rails.
-- **Don't** add a second typeface. IBM Plex Mono only inside the projects deck and the `/projects` archive (header strips, labels, tabs, filters, CTAs).
+- **Don't** add a second typeface. IBM Plex Mono only inside the projects deck and the `/projects` archive (header strips, labels, tabs, filters, CTAs), and for code and data inside playgrounds.
 - **Don't** let red fill a surface or set body text (The Red Rule).
 - **Don't** wrap content in cards or nest frames (Rules, Not Boxes).
 - **Don't** tint the neutrals warm or cool (Achromatic Neutrals).

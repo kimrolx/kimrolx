@@ -4,6 +4,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import type { Project } from '@/types';
 import { initials } from '@/lib/projectList';
 import { StatusPill } from './StatusPill';
+import { WipeLink } from './WipeLink';
 
 type ProjectRowProps = {
   project: Project;
@@ -61,8 +62,16 @@ function rowLink(project: Project, caseTo: string | undefined, cells: ReactNode)
       </Link>
     );
   }
+  const href = project.links[0]?.href;
+  if (href?.startsWith('/')) {
+    return (
+      <WipeLink to={href} className={ROW}>
+        {cells}
+      </WipeLink>
+    );
+  }
   return (
-    <a href={project.links[0]?.href} target="_blank" rel="noopener noreferrer" className={ROW}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={ROW}>
       {cells}
     </a>
   );

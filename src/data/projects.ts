@@ -1,5 +1,5 @@
 import { FaApple, FaGithub } from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
+import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import type { Project } from "@/types";
 import { pickFeatured } from "@/lib/projectList";
 
@@ -7,6 +7,7 @@ import ecoWeb from "@/assets/web_desktop_cover_image2.webp";
 import machinaCover from "@/assets/projects/machina.webp";
 import parsCover from "@/assets/projects/pars.webp";
 import trimlyCover from "@/assets/projects/trimly.webp";
+import webhooksCover from "@/assets/projects/webhooks.webp";
 
 const source = (href: string) => [{ label: "Source", href, icon: FaGithub }];
 
@@ -141,6 +142,27 @@ export const projects: Project[] = [
     cover: {
       src: trimlyCover,
       alt: "Trimly shortening a long URL into a trimmly.xyz short link",
+    },
+  },
+  {
+    id: "webhook-playground",
+    title: "Webhook Playground",
+    kind: "Interactive demo of webhook retries, duplicates and timeouts",
+    category: "Experiment",
+    year: 2026,
+    description:
+      "Interactive demo of webhook retries, duplicates and timeouts, and what keeps a payment event counted once.",
+    techStack: ["TypeScript", "React", "Tailwind CSS"],
+    links: [
+      {
+        label: "Open playground",
+        href: "/playground/webhooks",
+        icon: FiArrowRight,
+      },
+    ],
+    cover: {
+      src: webhooksCover,
+      alt: "Webhook playground pipeline with a duplicate event stopped at the idempotency store",
     },
   },
   {

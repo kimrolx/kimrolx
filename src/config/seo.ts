@@ -15,6 +15,8 @@ export type RouteMeta = {
   description: string;
   /** Route path, e.g. "/", "/now", "/gear". */
   path: string;
+  /** Social card for this route; defaults to the site-wide one. */
+  image?: { src: string; alt: string };
 };
 
 export const ROUTES = {
@@ -48,12 +50,24 @@ export const ROUTES = {
       'The stack Kim Roland Berame builds with — languages, frontend, backend, data, and cloud, mapped as an interactive skill constellation from a single core outward.',
     path: '/skills',
   },
+  '/playground/webhooks': {
+    title: 'Webhook Playground',
+    description:
+      'An interactive playground for webhook retries, duplicates and timeouts. Break it, then see how a payment event still gets counted once.',
+    path: '/playground/webhooks',
+    image: {
+      src: `${SITE_URL}/og-webhooks.png`,
+      alt: 'Webhook playground: the same payment event delivered three times, credited once',
+    },
+  },
 } satisfies Record<string, RouteMeta>;
 
 export type ResolvedMeta = {
   fullTitle: string;
   canonical: string;
   description: string;
+  image: string;
+  imageAlt: string;
 };
 
 /** Every head meta tag a route rewrites, and the resolved field that feeds it. Shared by `useSEO` and the prerender. */
@@ -62,8 +76,11 @@ export const META_TAGS = [
   { attr: 'property', key: 'og:title', field: 'fullTitle' },
   { attr: 'property', key: 'og:description', field: 'description' },
   { attr: 'property', key: 'og:url', field: 'canonical' },
+  { attr: 'property', key: 'og:image', field: 'image' },
+  { attr: 'property', key: 'og:image:alt', field: 'imageAlt' },
   { attr: 'name', key: 'twitter:title', field: 'fullTitle' },
   { attr: 'name', key: 'twitter:description', field: 'description' },
+  { attr: 'name', key: 'twitter:image', field: 'image' },
 ] as const satisfies readonly { attr: 'name' | 'property'; key: string; field: keyof ResolvedMeta }[];
 
 /** Applies the title + canonical conventions shared by the hook and the build script. */
@@ -71,5 +88,11 @@ export function resolveMeta(route: RouteMeta): ResolvedMeta {
   const fullTitle =
     route.path === '/' ? `${route.title} — Software Engineer` : `${route.title} — ${SITE_NAME}`;
   const canonical = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
-  return { fullTitle, canonical, description: route.description };
+  return {
+    fullTitle,
+    canonical,
+    description: route.description,
+    image: route.image?.src ?? OG_IMAGE,
+    imageAlt: route.image?.alt ?? `${SITE_NAME} — Software Engineer`,
+  };
 }

@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { WipeProvider } from '@/components/WipeProvider';
 import { ScrollProgress } from '@/components/ScrollProgress';
+import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { TopBar } from '@/components/TopBar';
 import { LeftRail } from '@/components/LeftRail';
 import { Home } from '@/pages/Home';
@@ -18,6 +19,8 @@ import { useKonami } from '@/hooks/useKonami';
 import { CrtExitButton } from '@/components/CrtExitButton';
 import { CrtTerminal } from '@/components/CrtTerminal';
 import { CrtAchievementToast } from '@/components/CrtAchievementToast';
+
+const Webhooks = lazy(() => import('@/pages/Webhooks').then(({ Webhooks }) => ({ default: Webhooks })));
 
 /** Reset to the top on route (path) changes; hash anchors are handled per page. */
 function ScrollToTop() {
@@ -35,6 +38,25 @@ function KonamiTrigger() {
   const { toggleCrt } = useEasterEgg();
   useKonami(toggleCrt);
   return null;
+}
+
+/** Keyed by path, so navigating away from a failed page clears its error. */
+function Pages() {
+  const { pathname } = useLocation();
+  return (
+    <PageErrorBoundary key={pathname}>
+      <Suspense fallback={<main className="min-h-dvh" />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/now" element={<Now />} />
+          <Route path="/gear" element={<Gear />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/playground/webhooks" element={<Webhooks />} />
+        </Routes>
+      </Suspense>
+    </PageErrorBoundary>
+  );
 }
 
 function App() {
@@ -62,13 +84,7 @@ function App() {
             <TopBar />
             <LeftRail />
             <div className="lg:pl-44">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/now" element={<Now />} />
-                <Route path="/gear" element={<Gear />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/skills" element={<Skills />} />
-              </Routes>
+              <Pages />
             </div>
             <CrtTerminal />
             <CrtExitButton />

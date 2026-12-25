@@ -11,7 +11,7 @@
 1. **Show, don't tell.** Use real projects, stack and links. Never invent a metric. A project with no screenshot shows its initials on `/projects` and is never featured in the deck.
 2. **Rules, Not Boxes.** Separate content with a hairline and whitespace. Frame only media, one level deep, never nested.
 3. **The Red Rule.** Red is an accent, never paint. It points at one thing per region, never fills a surface behind text, and never sets prose.
-4. **One Voice.** Schibsted Grotesk carries every level by weight and scale. IBM Plex Mono is allowed only inside the projects deck and the `/projects` archive.
+4. **One Voice.** Schibsted Grotesk carries every level by weight and scale. IBM Plex Mono is allowed only inside the projects deck, the `/projects` archive, and code and data inside `src/playground/`.
 5. **Reveal-to-Visible.** Motion only enhances content that is already visible. Every animation is gated on `usePrefersReducedMotion`.
 6. **Achromatic neutrals.** Every surface, ink and line has chroma 0, so the one red reads.
 
@@ -73,7 +73,17 @@ Roles say what a color is for. Until role tokens are added to `@theme` (optional
 
 Tailwind equivalents for the overlays: `bg-bg/92` (scrim) and `bg-bg/85` (nav), each with `backdrop-blur-md`.
 
-### 2.4 Contrast (WCAG 2.2 AA, checked in both themes)
+### 2.4 Playground statuses
+
+Interactive demos need states that one red can't tell apart. These three tokens are allowed only inside `src/playground/`, always beside the status word, and never in site chrome. Processing uses `ink`, failure uses `red`.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-sim-ok` | `oklch(0.78 0.15 155)` | Succeeded, synced. Strings in code. |
+| `--color-sim-wait` | `oklch(0.82 0.14 80)` | Retrying, bypassed. Numbers in code. |
+| `--color-sim-skip` | `oklch(0.76 0.12 300)` | Deduplicated. |
+
+### 2.5 Contrast (WCAG 2.2 AA, checked in both themes)
 
 | Pair | Dark | Paper | Needed |
 | --- | --- | --- | --- |
@@ -98,7 +108,7 @@ Tailwind equivalents for the overlays: `bg-bg/92` (scrim) and `bg-bg/85` (nav), 
 - **Families:** `--font-sans` is "Schibsted Grotesk", system-ui, -apple-system, sans-serif (400–900). `--font-mono` is "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace (400–600). Both load from Google Fonts in `index.html`.
 - **Base:** body `line-height: 1.65`. h1–h3: `line-height: 1`, `letter-spacing: -0.035em`, weight 800, `text-wrap: balance`. Paragraphs: `text-wrap: pretty`. `font-synthesis-weight: none`.
 - **The No-Shout Rule:** only the hero name reaches 5.5rem; everything else tops out at 4.5rem. Tracking is never tighter than -0.04em.
-- Mono is allowed only in the projects deck and the `/projects` archive, always through `.mono-label` (12px / 500 / 0.14em / uppercase).
+- Mono is allowed only in the projects deck and the `/projects` archive, always through `.mono-label` (12px / 500 / 0.14em / uppercase). Playgrounds also set code, payloads, ids and logs in plain `font-mono text-[0.8125rem] leading-5`.
 
 | Style | Size (fluid) | Weight / leading / tracking | Tailwind recipe | Use |
 | --- | --- | --- | --- | --- |
@@ -241,6 +251,8 @@ All live in `src/components/`. Anatomy uses Tailwind classes as written in code.
 - **TypewriterGreeting.** `greeting` style in `text-ink-2`, a 2px red caret, Filipino first, with `sr-only` "Hello, welcome.". Don't reuse the typewriter effect anywhere else.
 - **ProjectDeck / DeckCard** (`ProjectDeck.tsx`, `DeckCard.tsx`). Up to three featured projects stacked on `bg-inset rounded-sm` cards. React sets `data-depth`; `.deck-stage` / `.deck-card` in `index.css` own the geometry. Below a 67rem container the deck is compact (cards `min(100% - 32px, 560px)` × 680px, offsets 16px / 32px); from 67rem it's wide (880 × 560px, offsets 96px / 48px, so every back card's 48px header strip stays visible). Every card has a `mono-label` header strip: the number, the name and a StatusPill, plus an 8px `bg-red` tick on the front card. The front card is `border-line-2` with full detail: the cover runs full-bleed (wide: the 380px left column, edge to edge; compact: the top, filling the space the text leaves) so the project's brand colour carries the card, then period, `title-lg`, kind, a 2-line description and a middle-dot stack line (4 items in compact). Its CTAs come in three tiers: the solid primary (`links[0]`; App Store links render the badge), a `mono-label` text link (`links[1]`) and "Case study →". Back cards are `border-line` and show media only at `opacity-60`; hover lifts them 6px, turns the border and name red and raises the media to `.85`; a full-cover button brings one to the front. Swaps move `left`/`top`/`scale` over 500ms `ease-out-expo`. Wide controls are `aria-pressed` tabs with a 2px red rule. Compact controls are a `01 / 03` counter, 24×2px progress steps, 44px `border-line-3` arrow keys and a touch swipe (>40px). A polite live region announces the front project.
 - **ProjectRow** (`ProjectRow.tsx`, on `/projects`). One link per row: to `?case=<id>` when there's a case study, otherwise out to `links[0]`. From a 64rem container it's a 7-column grid (`56px 96px 1fr 160px 280px 96px 24px`): number, a 4:3 thumbnail (initials when there's no cover), name over kind, type as a StatusPill, stack, year, arrow. Below that it's `72px 1fr 20px` with a mono meta line. Hover turns the name red and nudges the arrow 4px.
+- **WebhookPlayground** (`src/playground/webhooks/`, on `/playground/webhooks`, lazy-loaded). One `border-line-2 rounded-sm` frame split by hairlines, never separate cards; the pipeline nodes and the result callout are the only frames inside it. It's one column below a 56rem container, two from 56rem, and three from 72rem. The page uses a wider 92rem column than the rest of the site. Every inner scroller carries `data-lenis-prevent`. Switches are square: `bg-ink` when on, `border-line-3` when off.
+- **PageErrorBoundary** (`PageErrorBoundary.tsx`). Wraps every route. If a page crashes or its chunk is missing, TopBar and LeftRail stay up and the page area shows a `headline` title, one `text-ink-2` sentence and a `default` "Reload page" button, in a `role="alert"`.
 - **PromptField** (`ContactPrompt.tsx`). The SheetHeading rule with a "Contact" label and 24×2px step bars. The field row is `min-h-11` with a red ▸ marker and the `prompt` input with `caret-red`. The underline is `border-b-2`: `border-line-3` at rest, `border-red` when focused, filled or errored. A `text-xs` hint sits below, and an outline `lg` submit key sits to the right.
 
 ## 8. Content and voice
@@ -262,7 +274,7 @@ All live in `src/components/`. Anatomy uses Tailwind classes as written in code.
 ## 10. Don't
 
 - Don't reintroduce the retired blueprint look: schematic grids, flow fields, CAD title blocks, signal orange, draw-on rails.
-- Don't add a second display typeface, or use mono outside the projects deck and archive.
+- Don't add a second display typeface, or use mono outside the projects deck, the archive and playground code.
 - Don't let red fill a surface or set prose.
 - Don't wrap content in cards, or nest frames.
 - Don't add an uppercase eyebrow above every heading.

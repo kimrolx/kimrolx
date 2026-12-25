@@ -33,6 +33,11 @@
   --color-red-ink: oklch(0.7 0.2 27); /* red as small text on dark */
   --color-on-red: oklch(0.16 0 0); /* text on a red fill (selection only) */
 
+  /* Playground statuses only (src/playground) — never site chrome */
+  --color-sim-ok: oklch(0.78 0.15 155); /* succeeded, synced */
+  --color-sim-wait: oklch(0.82 0.14 80); /* retrying, bypassed */
+  --color-sim-skip: oklch(0.76 0.12 300); /* deduplicated */
+
   /* Radius — minimal */
   --radius-sm: 2px;
 

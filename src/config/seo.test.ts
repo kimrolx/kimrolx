@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ROUTES, resolveMeta, SITE_URL } from './seo.ts';
+import { OG_IMAGE, ROUTES, resolveMeta, SITE_URL } from './seo.ts';
 
 test('home resolves with Software Engineer suffix and root canonical', () => {
   const m = resolveMeta(ROUTES['/']);
@@ -40,4 +40,12 @@ test('projects route resolves with path canonical', () => {
   const m = resolveMeta(ROUTES['/projects']);
   assert.equal(m.fullTitle, 'Projects — Kim Roland Berame');
   assert.equal(m.canonical, 'https://www.kimrolx.com/projects');
+});
+
+test('webhook playground resolves its own social card, other routes keep the default', () => {
+  const m = resolveMeta(ROUTES['/playground/webhooks']);
+  assert.equal(m.fullTitle, 'Webhook Playground — Kim Roland Berame');
+  assert.equal(m.canonical, 'https://www.kimrolx.com/playground/webhooks');
+  assert.equal(m.image, 'https://www.kimrolx.com/og-webhooks.png');
+  assert.equal(resolveMeta(ROUTES['/now']).image, OG_IMAGE);
 });
