@@ -202,48 +202,6 @@ export const projects: Project[] = [
       alt: "EcoPoints web dashboard with recycling analytics",
     },
   },
-  {
-    id: "haven",
-    title: "Haven",
-    kind: "Real-time anonymous chat rooms",
-    category: "Experiment",
-    year: 2024,
-    description: "Real-time anonymous chat rooms.",
-    techStack: ["Next.js", "TypeScript"],
-    links: source("https://github.com/kimrolx/Haven"),
-  },
-  {
-    id: "soundsense",
-    title: "SoundSense",
-    kind: "Android app that captures ambient noise and reads its decibel level",
-    category: "Experiment",
-    year: 2024,
-    description:
-      "Android app that captures ambient noise and reads its decibel level.",
-    techStack: ["Flutter", "Dart"],
-    links: source("https://github.com/kimrolx/SoundSense"),
-  },
-  {
-    id: "pokeinfo",
-    title: "PokeInfo",
-    kind: "Pokémon lookup built on the PokéAPI",
-    category: "Experiment",
-    year: 2024,
-    description: "Pokémon lookup built on the PokéAPI.",
-    techStack: ["React", "TypeScript"],
-    links: source("https://github.com/kimrolx/PokeInfo"),
-  },
-  {
-    id: "stats-and-estates",
-    title: "Stats & Estates",
-    kind: "Real estate browsing app with property listings and detail views",
-    category: "Experiment",
-    year: 2023,
-    description:
-      "Real estate browsing app with property listings and detail views.",
-    techStack: ["Flutter", "Dart"],
-    links: source("https://github.com/kimrolx/Stats-and-Estates"),
-  },
 ];
 
 export const featuredProjects = pickFeatured(projects, [
