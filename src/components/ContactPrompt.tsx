@@ -283,7 +283,7 @@ export function ContactPrompt() {
       </div>
 
       <h2 className="mt-14 max-w-[22ch] text-[clamp(2.25rem,7vw,4.5rem)] font-black leading-[0.92] tracking-[-0.04em]">
-        Say the thing. I&apos;ll build it<span className="text-red">.</span>
+        Say the thing. I&apos;ll reply<span className="text-red">.</span>
       </h2>
 
       <form

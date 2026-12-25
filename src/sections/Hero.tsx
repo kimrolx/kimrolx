@@ -16,7 +16,7 @@ const SPECS: { label: string; value: string; status?: boolean }[] = [
   { label: 'Delivery', value: 'Docker · Azure · CI/CD · GitHub · Cloudflare' },
   { label: 'Currently', value: 'Building at Griffin31' },
   { label: 'Based in', value: profile.city },
-  { label: 'Status', value: 'Available for work', status: true },
+  { label: 'Status', value: 'Open to interesting conversations', status: true },
 ];
 
 export function Hero() {

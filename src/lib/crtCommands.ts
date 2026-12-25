@@ -149,10 +149,10 @@ export const commands: Record<string, CommandHandler> = {
     return { lines: ["nice try. this is a portfolio, not a root shell."] };
   },
   ls: () => ({
-    lines: ["about  projects  experience  skills  socials  secrets/  .hire"],
+    lines: ["about  projects  experience  skills  socials  secrets/  .hello"],
   }),
-  hire: () => ({
-    lines: ["smart move. let's talk —", `  ${emailAddr}`],
+  hello: () => ({
+    lines: ["oh, hey. let's talk —", `  ${emailAddr}`],
     action: { type: "openUrl", url: emailHref },
   }),
 };

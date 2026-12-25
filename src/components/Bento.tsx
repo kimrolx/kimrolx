@@ -89,11 +89,11 @@ export function Bento() {
 
       <Tile label="Status" accent>
         <div className="mt-auto flex flex-col gap-2">
-          <span className="flex items-center gap-2 text-lg font-bold tracking-tight text-ink">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-red" />
-            Available for work
+          <span className="flex items-start gap-2 text-lg leading-snug font-bold tracking-tight text-ink">
+            <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-red" />
+            Open to interesting conversations
           </span>
-          <span className="text-sm text-ink-3">Open to roles and freelance builds.</span>
+          <span className="text-sm text-ink-3">Happy to talk systems, apps or an idea you&rsquo;re working on.</span>
         </div>
       </Tile>
     </div>
